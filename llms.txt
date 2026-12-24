@@ -1,0 +1,50 @@
+# Inorbit (На орбіті)
+
+> Merge sleepy moons and stars. Ten worlds, ten kinds of gravity. Free in your browser, with no ads and no account, in 11 languages. Made by Kelly Ideas.
+
+Inorbit is a quiet merge game about gravity. Put two sleepy ones together, and somebody bigger wakes up. Two of a kind become one bigger one. The four smallest always sleep. From the fifth on they are awake, so a face tells you how far you have come.
+
+- Play: https://kelly-ideas.github.io/inorbit-web/play/
+- There are no ads, and there is nothing to buy.
+- There is no account. We collect nothing, and scores stay on your device.
+- After the first visit it works without the internet.
+- Nobody is eaten or destroyed. Even the black hole is kind.
+- You can turn the motion down, or off.
+- It speaks 11 languages.
+- Languages of the game: en, uk, es, pt, fr, de, zh, hi, ar, id, ja
+
+## Worlds
+
+### Moon Harbour (Місячна гавань)
+
+384,000 km from home. There is no air on the Moon, and everything weighs about six times less than at home. So here you fall slowly and jump high.
+
+Sleepers, smallest to biggest: Moondust, Golf Ball, Moon Rock, Moon Sprout, Space Helmet, Moon Buggy, Lander, Moon Base, Full Moon.
+
+### Tumble Belt (Пояс каменів)
+
+150 million km from home. Between Mars and Jupiter drifts a whole belt of stones. Nobody falls here: a stone stays where it stops.
+
+Sleepers, smallest to biggest: Glass Bead, Ice Crumb, Space Peanut, Gem Stone, Comet, Rubble Pile, Psyche, Vesta, Ceres.
+
+### Little Moon (Малий місяць)
+
+1.4 billion km from home. Far away, near Saturn, a little moon is asleep. It is so quiet that everyone who passes falls to it and stays.
+
+Sleepers, smallest to biggest: Ring Ice, Snow Boulder, Pan, Hyperion, Mimas, Enceladus, Iapetus, Titan, Saturn.
+
+### Star Nursery (Колиска зір)
+
+1,300 light-years from home. There is a cloud 1,300 light-years away where stars are born. Two new suns in it take turns: the one that is awake pulls everyone its way.
+
+Sleepers, smallest to biggest: Gas Puff, Dust Bunny, Cocoon, Red Dwarf, Yellow Star, White Star, Blue Star, Supergiant, Star Shell.
+
+### Galaxy Heart (Серце галактики)
+
+26,000 light-years from home. In the very middle of our galaxy there is a black hole. You cannot see it, yet everyone gathers round it. We just call it the dark one. It is kind, and it knows how to wait.
+
+Sleepers, smallest to biggest: Stardust, Lone Planet, White Dwarf, Pulsar, Butterfly Nebula, Star Cluster, Little Galaxy, Andromeda, Milky Way.
+
+## Contact
+
+Kelly Ideas: kellyideas.team@gmail.com

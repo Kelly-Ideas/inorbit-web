@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-motion="all"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b101c"><meta name="description" content="Merge sleepy moons and stars. Ten worlds, ten kinds of gravity.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Inorbit</title>
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inorbit">
+<meta property="og:title" content="Inorbit: a quiet merge game about gravity">
+<meta property="og:description" content="Merge sleepy moons and stars. Ten worlds, ten kinds of gravity. Free in your browser, with no ads and no account, in 11 languages.">
+<meta property="og:url" content="https://kelly-ideas.github.io/inorbit-web/play/">
+<meta property="og:image" content="https://kelly-ideas.github.io/inorbit-web/assets/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A full moon with small sleepy creatures resting all around it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./ui/mark.svg" type="image/svg+xml">
+<script defer src="./vendor/phaser.min.js"></script><script defer src="./vendor/decomp.min.js"></script>
+  <script type="module" crossorigin src="./assets/index-DJVOnQrd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BKWDJwkq.css">
+<style>@font-face{font-family:"Rubik";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/rubik-cyrillic-400-normal.woff2") format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:"Rubik";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/rubik-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:"Rubik";font-style:normal;font-weight:700;font-display:swap;src:url("./fonts/rubik-cyrillic-700-normal.woff2") format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:"Rubik";font-style:normal;font-weight:700;font-display:swap;src:url("./fonts/rubik-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style></head><body>
+<!-- Start loader (loader.mjs): shown from the first paint until the scene is ready. -->
+<div class="app-loader" id="app-loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+ <img class="app-loader__mark" src="./ui/mark.svg" alt="" width="72" height="72">
+ <div class="app-loader__track"><div class="app-loader__fill"></div></div>
+</div>
+<main class="shell">
+ <div class="cabinet" id="cabinet">
+  <div class="cabinet-bg" id="cabinet-bg" aria-hidden="true"></div>
+  <div class="backdrop-dim" id="backdrop-dim" aria-hidden="true" hidden></div>
+
+  <!-- Top Floating HUD Bar (Mockup Screen 1 — Unified Squircle Geometry) -->
+  <header class="hud-bar">
+   <h1 id="brand-name" class="visually-hidden">Inorbit</h1>
+   <div class="score-capsule" id="hud" aria-label="Очки">
+    <div class="score-cell"><span id="score-label">Очки</span><strong id="score">0</strong></div>
+    <div class="score-cell"><span id="best-label">Рекорд</span><strong id="best">0</strong></div>
+   </div>
+   <div class="top-actions" id="top-actions" role="group" aria-label="Керування">
+    <button type="button" class="orb-btn" id="help" aria-label="Як грати" title="Як грати"><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#help"/></svg></button>
+    <button type="button" class="orb-btn" id="open-prefs" aria-label="Налаштування" title="Налаштування"><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#settings"/></svg></button>
+    <button type="button" class="orb-btn" id="open-skins" aria-label="Вибір світу" title="Світи"><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#skins"/></svg></button>
+   </div>
+   <div class="notifications">
+    <div id="warning" class="warning" role="status" hidden>Майже повне</div>
+    <div id="notifications" class="notice-stack">
+     <!-- Flexible Play In-App Update banner (Android Play builds only) -->
+     <div class="update-banner" id="update-banner" role="status" hidden>
+      <span id="update-banner-text">Доступне оновлення гри</span>
+      <button type="button" id="update-restart" class="update-banner-btn">Оновити</button>
+     </div>
+     <p id="status" hidden class="game-status" role="status"></p>
+    </div>
+   </div>
+  </header>
+
+  <!-- Playable Full-Bleed Ocean Arena -->
+  <section class="play" id="play-section" aria-label="Море">
+   <p id="play-instruction" class="visually-hidden"><span id="instruction-text">Скинь істоту. З’єднай однакових.</span></p>
+   <div class="stage" id="stage" tabindex="0" aria-label="Ігрове поле. Стрілки рухають об’єкт, пробіл скидає." aria-describedby="play-instruction">
+    <div id="water"></div>
+    <div class="upcoming"><ol class="upcoming-items" id="upcoming-items" aria-label="Наступні три об’єкти. Найближчий до скидання праворуч." role="list"></ol></div>
+    <!-- Live Shake (reef, phone): the phone tilts with the real shake, the bar is the shake time left. -->
+    <div id="shake-meter" class="shake-meter" aria-hidden="true" hidden>
+     <svg class="glyph shake-meter-phone" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#shake-phone"/></svg>
+     <span id="shake-meter-label" class="shake-meter-label">Струс</span>
+     <span class="shake-meter-track"><span id="shake-meter-fill" class="shake-meter-fill"></span></span>
+    </div>
+   </div>
+  </section>
+
+  <!-- Bottom Floating Bonus Dock & Liquid Gift Progress Bar -->
+  <footer class="dock">
+   <ol id="creature-legend" class="creature-legend" aria-label="Рівні істот: від ікринки до мінірифу" role="list"></ol>
+   <div class="actions" id="actions-group" role="group" aria-label="Бонуси">
+    <button type="button" id="shake" class="action bonus-shake"><svg class="glyph" aria-hidden="true" focusable="false"><use id="shake-icon" href="./ui/icons.svg#wave"/></svg> <span id="shake-label">Струс</span> <b><svg class="bonus-ring" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="bonus-ring-track" cx="16" cy="16" r="14.5"/><circle class="bonus-ring-fill" cx="16" cy="16" r="14.5" pathLength="100"/></svg><span class="bonus-count">1</span></b></button>
+    <button type="button" id="remove" class="action bonus-remove" aria-pressed="false" disabled><svg class="glyph" aria-hidden="true" focusable="false"><use id="remove-icon" href="./ui/icons.svg#remove"/></svg> <span id="remove-label">Видалити</span> <b><svg class="bonus-ring" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="bonus-ring-track" cx="16" cy="16" r="14.5"/><circle class="bonus-ring-fill" cx="16" cy="16" r="14.5" pathLength="100"/></svg><span class="bonus-count">1</span></b></button>
+   </div>
+   <!-- Progress to the next bonus refill: the rings around the bonus counts show it; screen readers
+        read these. -->
+   <progress id="bonus-progress" class="visually-hidden" max="5000" value="0" aria-label="Прогрес до поповнення бонусів"></progress>
+   <progress id="remove-progress" class="visually-hidden" max="3000" value="0" aria-label="Прогрес до поповнення бонусів"></progress>
+   <span class="visually-hidden"><span id="bonuses-in-label">Бонуси через</span> <strong id="next-bonus">5 000 очок</strong></span>
+   <!-- The bar with the gift box (Figma "HUD / Milestone Bar"): kept as a component, off for now. -->
+   <div class="milestone" id="milestone" aria-hidden="true" hidden>
+    <div class="milestone-track"><div class="milestone-fill" id="bonus-fill"></div></div>
+    <span class="milestone-gift-wrap">
+     <img id="bonus-gift" class="milestone-gift" alt="">
+     <svg id="bonus-gift-fallback" class="glyph" hidden><use href="./ui/icons.svg#gift"/></svg>
+    </span>
+   </div>
+  </footer>
+
+  <!-- Screen 3: End-of-Round Celebration Sheet (Mockup Screen 3) -->
+  <section class="cover" id="end" hidden aria-labelledby="end-title">
+   <div class="card">
+    <h2 id="end-title">Море заповнилось</h2>
+    <div class="end-hero-wrap">
+     <img id="end-hero" class="end-hero" alt="">
+     <canvas id="end-hero-canvas" class="end-hero-canvas" width="256" height="256" hidden aria-hidden="true"></canvas>
+    </div>
+    <span class="end-score-caption" id="end-score-label">Очки</span>
+    <strong class="end-score-big" id="end-score-value">0</strong>
+    <p id="end-score" class="end-best-line"></p>
+    <button type="button" id="again" class="cta-gold">Зіграти ще</button>
+   </div>
+  </section>
+
+  <!-- Full-screen World Map ("One Drop's Journey"): one strip per world, built by ui/world-map.mjs -->
+  <section class="world-map" id="world-map" hidden aria-labelledby="world-map-title">
+   <header class="map-head">
+    <button type="button" class="map-back" id="map-back" aria-label="Назад"><span class="map-back-label" id="map-back-label"></span></button>
+    <h2 class="map-title" id="world-map-title">Карта світу</h2>
+    <div class="map-head-stats">
+     <button type="button" class="map-trophies-btn" id="map-trophies-btn" aria-label="Відзнаки"><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#cup"/></svg><span id="map-trophies-value">0 / 20</span></button>
+     <div class="map-pearls-pill" id="map-pearls-pill" aria-label="Перлини"><span class="map-pearl-gem" aria-hidden="true"></span><span id="map-pearls-value">0 / 33</span></div>
+    </div>
+   </header>
+   <div class="map-scroll" id="map-scroll">
+    <div class="map-canvas" id="map-canvas"></div>
+   </div>
+  </section>
+ </div>
+</main>
+
+<!-- Screen 2: Visual-First How-to-Play Sheet (Mockup Screen 2) -->
+<dialog id="guide" aria-labelledby="guide-title">
+ <header class="dialog-head">
+  <h2 id="guide-title">Як грати</h2>
+  <button type="button" class="dialog-close-x" id="close-guide-x" aria-label="Закрити підказку" autofocus><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#x"/></svg></button>
+ </header><div class="dialog-body">
+ <div class="guide-visual-wrap">
+  <figure class="merge-demo" id="guide-demo" aria-label="Дві перлини перетворюються на мушлю">
+   <canvas id="guide-p1" data-merge-pearl="left" width="144" height="144" aria-hidden="true"></canvas>
+   <canvas id="guide-p3" data-merge-pearl="middle" width="144" height="144" aria-hidden="true" hidden></canvas>
+   <canvas id="guide-p2" data-merge-pearl="right" width="144" height="144" aria-hidden="true"></canvas>
+   <span class="merge-arrow" aria-hidden="true"><svg viewBox="0 0 32 24" width="32" height="24"><path d="M4 12h20m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+   <span class="merge-result-wrap">
+    <canvas id="guide-res" data-merge-shell width="192" height="192" aria-hidden="true"></canvas>
+    <svg class="merge-sparkles" data-merge-sparkles viewBox="0 0 48 48" aria-hidden="true"><path d="M12 22 6 8M25 18 27 3M36 24 45 14" fill="none" stroke="#ffe45c" stroke-width="4.5" stroke-linecap="round"/></svg>
+   </span>
+  </figure>
+ </div>
+ <p id="guide-caption" class="guide-caption">З’єднай однакових</p>
+ <p class="dialog-note guide-kb-hint" id="guide-keyboard">Клавіатура: ← / → для прицілу, пробіл для скидання.</p>
+ <!-- The open world: what it is, how it plays, and a real fact per creature (game.mjs renderGuideWorld). -->
+ <section class="guide-world" id="guide-world" aria-labelledby="guide-world-name" hidden>
+  <h3 class="guide-world-name" id="guide-world-name"></h3>
+  <p class="guide-world-about" id="guide-world-about"></p>
+  <div id="guide-rules-block">
+   <h4 class="guide-section-title" id="guide-rules-title">Як тут грати</h4>
+   <ul class="guide-rules" id="guide-rules"></ul>
+   <p class="guide-refill" id="guide-refill"></p>
+  </div>
+  <h4 class="guide-section-title" id="guide-cast-title"></h4>
+  <ul class="guide-cast" id="guide-cast"></ul>
+ </section>
+ <button type="button" id="close" class="cta-mint wide">До моря</button>
+</div></dialog>
+
+<!-- Worlds / Skins Picker Sheet removed: replaced by #world-map above -->
+
+
+<!-- Settings Sheet (Redesigned: Glossy Squircle Cards & Segmented Controls — No Accordions) -->
+<dialog id="prefs" aria-labelledby="prefs-title">
+ <header class="dialog-head">
+  <h2 id="prefs-title">Налаштування</h2>
+  <button type="button" class="dialog-close-x" id="close-prefs" aria-label="Закрити налаштування" autofocus><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#x"/></svg></button>
+ </header>
+ <p id="prefs-status" hidden class="game-status" role="status"></p>
+ <div class="dialog-body">
+
+ <!-- Two groups: what is heard and felt, then what is seen and read. One surface each, rows inside. -->
+ <section class="pref-group" aria-labelledby="sound-label">
+  <div class="quick-prefs" role="group" aria-label="Швидкі дії">
+   <button type="button" class="quick-btn" id="sound" aria-label="Увімкнути звук" aria-pressed="false"><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#muted"/></svg><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#sound"/></svg> <span id="sound-label">Звук</span></button>
+   <button type="button" class="quick-btn" id="music" data-level="on" aria-label="Тихіше музику" aria-pressed="true"><svg class="glyph music-off" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#music-off"/></svg><svg class="glyph music-quiet" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#music-quiet"/></svg><svg class="glyph music-on" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#music"/></svg> <span id="music-label">Музика</span></button>
+   <button type="button" class="quick-btn" id="vibration" aria-label="Вимкнути вібрацію" aria-pressed="true"><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#vibrate-off"/></svg><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#vibrate"/></svg> <span id="vibration-label">Вібрація</span></button>
+  </div>
+  <div class="pref-row" id="sound-mode-card">
+   <p id="sound-mode-label" class="pref-label">Режим звуку</p>
+   <div class="modes modes-inline" id="sound-mode-pills" role="group" aria-labelledby="sound-mode-label">
+    <button type="button" data-sound-mode="live" id="sound-mode-live" aria-pressed="true">Живий</button>
+    <button type="button" data-sound-mode="static" id="sound-mode-static" aria-pressed="false">Простий</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="pref-group" aria-labelledby="animation-summary">
+  <div class="pref-row pref-row-stack">
+   <p id="animation-summary" class="pref-label">Анімації та графіка</p>
+   <div class="modes cols-4" id="motion-pills" role="group" aria-labelledby="animation-summary">
+    <button type="button" data-motion-opt="off" id="opt-off" aria-pressed="false">Вимкнені</button>
+    <button type="button" data-motion-opt="basic" id="opt-basic" aria-pressed="false">Основні</button>
+    <button type="button" data-motion-opt="all" id="opt-all" aria-pressed="true">Усі</button>
+    <button type="button" data-motion-opt="smooth" id="opt-smooth" aria-pressed="false">Ультра</button>
+   </div>
+   <select id="animation" class="visually-hidden" aria-hidden="true" tabindex="-1"><option value="off">off</option><option value="basic">basic</option><option value="all" selected>all</option><option value="smooth">smooth</option></select>
+  </div>
+  <div class="pref-row">
+   <p id="lang-title" class="pref-label">Мова</p>
+   <div class="lang-pick"><select id="lang-select" class="lang-select" aria-labelledby="lang-title"><option value="uk" lang="uk">Українська</option></select></div>
+  </div>
+ </section>
+
+ <div class="prefs-actions">
+  <button type="button" class="cta-coral prefs-restart" id="restart"><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#repeat"/></svg> <span id="restart-label">Новий раунд</span></button>
+  <button type="button" id="done-prefs" class="cta-mint">До моря</button>
+ </div>
+</div></dialog>
+
+<!-- In-game Trophies Sheet (account-free, local progress) -->
+<dialog id="trophies" aria-labelledby="trophies-title">
+ <header class="dialog-head">
+  <h2 id="trophies-title">Відзнаки</h2>
+  <button type="button" class="dialog-close-x" id="close-trophies" aria-label="Закрити відзнаки" autofocus><svg class="glyph" aria-hidden="true" focusable="false"><use href="./ui/icons.svg#x"/></svg></button>
+ </header><div class="dialog-body">
+  <div class="trophies-summary-box">
+   <p class="trophies-summary" id="trophies-summary">Зібрано 0 із 20</p>
+   <div class="trophies-progress-track" aria-hidden="true"><span class="trophies-progress-fill" id="trophies-bar-fill"></span></div>
+  </div>
+  <ul class="trophies-list" id="trophies-list" role="list"></ul>
+ </div>
+</dialog>
+
+<!-- Restart Confirmation Sheet -->
+<dialog id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-note">
+ <header class="dialog-head"><h2 id="restart-title">Почати новий раунд?</h2></header><div class="dialog-body">
+ <p class="dialog-note" id="restart-note">Поточна партія закінчиться. Рекорд залишиться.</p>
+ <div class="dialog-actions"><button type="button" id="cancel-restart" autofocus>Продовжити</button><button type="button" id="confirm-restart" class="cta-gold">Новий раунд</button></div>
+</div></dialog>
+</body></html>
