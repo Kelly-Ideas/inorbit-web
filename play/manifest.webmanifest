@@ -1,0 +1,32 @@
+{
+  "id": "io.github.kellyideas.cosmosmerge",
+  "name": "Inorbit",
+  "short_name": "Inorbit",
+  "description": "Merge sleepy moons and stars. Ten worlds, ten kinds of gravity.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b101c",
+  "theme_color": "#0b101c",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./ui/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
